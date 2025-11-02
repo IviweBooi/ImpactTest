@@ -1,0 +1,36 @@
+# Build outputs
+/target/
+*.class
+
+# IDE settings (optional)
+/.idea/
+/.vscode/
+*.iml
+/.settings/
+/.project
+/.classpath
+
+# Maven
+dependency-reduced-pom.xml
+.mvn/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Java specific
+# *.jar  # Commented out since lib/ contains project dependencies
+*.war
+*.ear
+hs_err_pid*
+
+# But ignore JAR files in target directory
+target/*.jar

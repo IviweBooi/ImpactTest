@@ -2,24 +2,30 @@ import numberrangesummarizer.*;
 import java.util.*;
 
 public class ImpactTest implements NumberRangeSummarizer{
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        String stringOfNumbers = input.nextLine();
-        input.close();
-        ImpactTest test = new ImpactTest();
-        System.out.println(test.summarizeCollection(test.collect(stringOfNumbers)));
-    }
 
     @Override
     public Collection<Integer> collect(String input) {
         Collection<Integer> numbers = new ArrayList<>();
-        try{
-            String[] parts = input.split(",");
-            for(String part : parts){
-                numbers.add(Integer.parseInt(part.trim()));
+        try {
+            if (input == null) {
+                return null;
+            }
+            String trimmed = input.trim();
+            if (trimmed.isEmpty()) {
+                return numbers; // empty collection for empty input
+            }
+
+            String[] parts = trimmed.split(",");
+            for (String part : parts) {
+                String p = part.trim();
+                if (p.isEmpty()) {
+                    // empty token is invalid
+                    return null;
+                }
+                numbers.add(Integer.parseInt(p));
             }
             return numbers;
-        } catch (Exception e){
+        } catch (Exception e) {
             // Handle any parsing errors
             System.out.println("Error in collecting numbers: " + e.getMessage());
             return null;
@@ -27,7 +33,7 @@ public class ImpactTest implements NumberRangeSummarizer{
     }
 
     @Override
-   public String summarizeCollection(Collection<Integer> input) {
+    public String summarizeCollection(Collection<Integer> input) {
         if (input == null || input.isEmpty()) {
             return "";
         }
@@ -43,7 +49,9 @@ public class ImpactTest implements NumberRangeSummarizer{
         for (int i = 1; i < numbers.size(); i++) {
             int current = numbers.get(i);
 
-            if (current != prev + 1) {
+            // Only break the sequence when there is a gap larger than 1
+            // Duplicates (current == prev) should not break the sequence
+            if (current > prev + 1) {
                 // sequence ended
                 if (start == prev) {
                     result.add(String.valueOf(start));
